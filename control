@@ -1,0 +1,9 @@
+Package: com.honanq.githubpolyfill
+Name: GitHub WebKit Polyfill
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Adds missing Web APIs required by GitHub on older iOS WebKit browsers.
+Maintainer: honanq
+Author: honanq
+Section: Tweaks
+Depends: mobilesubstrate

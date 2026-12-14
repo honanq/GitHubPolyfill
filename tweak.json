@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "GitHubPolyfill",
+  "id": "githubpolyfill",
+  "display_name": "GitHub WebKit Polyfill",
+  "class_prefix": "GitHubPolyfill",
+  "symbol_prefix": "githubpolyfill",
+  "package": "com.honanq.githubpolyfill",
+  "bundle": "com.apple.mobilesafari",
+  "sdk_version": "16.5",
+  "minimum_ios": "15.0",
+  "preferences": false,
+  "slider": false,
+  "github_actions": true
+}
