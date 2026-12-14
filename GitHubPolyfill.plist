@@ -8,19 +8,6 @@
         <array>
             <string>com.apple.mobilesafari</string>
             <string>com.google.chrome.ios</string>
-            <string>org.mozilla.ios.Firefox</string>
-            <string>com.microsoft.msedge</string>
-            <string>com.brave.ios.browser</string>
-            <string>com.duckduckgo.mobile.ios</string>
-            <string>com.opera.OperaTouch</string>
-            <string>com.kagi.kagimobile</string>
-            <string>company.thebrowser.arc</string>
-            <string>com.vivaldi.browser</string>
-            <string>com.alohabrowser.ios</string>
-            <string>com.onionbrowser.OnionBrowser</string>
-            <string>ru.yandex.browser</string>
-            <string>de.icab.mobile</string>
-            <string>com.snowhaze.app</string>
         </array>
     </dict>
 </dict>

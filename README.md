@@ -6,9 +6,9 @@
 
 ## 浏览器支持范围
 
-插件目标包含 Safari、Chrome、Firefox、Edge、Brave、DuckDuckGo、Opera、Orion、Arc Search、Vivaldi、Aloha、Onion Browser、Yandex、iCab Mobile 和 SnowHaze。需在 RootHide 的应用列表中为相应第三方浏览器启用插件注入。
+插件仅对 Safari 和 Chrome 生效，目标 Bundle ID 分别为 `com.apple.mobilesafari` 和 `com.google.chrome.ios`。需在 RootHide 的应用列表中为 Chrome 启用插件注入。
 
-插件只作用于指定应用中使用 `WKWebView` 的网页。未列出的浏览器、使用非 WebKit 引擎的浏览器、`SFSafariViewController` 以及不使用 `WKWebView` 的应用不会受到影响。添加浏览器时，请将其 Bundle ID 写入 `GitHubPolyfill.plist`，并在 RootHide 应用列表中启用注入。Safari 的 Bundle ID 为 `com.apple.mobilesafari`。
+插件只作用于这两个应用中使用 `WKWebView` 的网页。`SFSafariViewController` 以及不使用 `WKWebView` 的页面不会受到影响。
 
 ## 构建
 
