@@ -28,7 +28,7 @@ static void githubpolyfill_preferencesDidChange(CFNotificationCenterRef center, 
 - (instancetype)init {
     self = [super init];
     if (self) {
-        _reloadQueue = dispatch_queue_create("com.honanq.githubpolyfill.preferences", DISPATCH_QUEUE_SERIAL);
+        _reloadQueue = dispatch_queue_create("com.simon.githubpolyfill.preferences", DISPATCH_QUEUE_SERIAL);
         [self githubpolyfill_reload];
         CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(),
             (__bridge const void *)self, githubpolyfill_preferencesDidChange,

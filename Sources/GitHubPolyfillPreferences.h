@@ -4,8 +4,8 @@
 #import <CoreFoundation/CoreFoundation.h>
 #import "GitHubPolyfillPaths.h"
 
-static NSString * const GitHubPolyfillPreferencesDomain = @"com.honanq.githubpolyfill";
-static NSString * const GitHubPolyfillPreferencesChanged = @"com.honanq.githubpolyfill.preferences-changed";
+static NSString * const GitHubPolyfillPreferencesDomain = @"com.simon.githubpolyfill";
+static NSString * const GitHubPolyfillPreferencesChanged = @"com.simon.githubpolyfill.preferences-changed";
 
 static inline NSDictionary *githubpolyfill_readPreferences(void) {
     NSString *path = githubpolyfill_preferencesPath();

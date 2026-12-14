@@ -1,4 +1,4 @@
-Package: com.honanq.githubpolyfill
+Package: com.simon.githubpolyfill
 Name: GitHub 旧版网页兼容补丁
 Version: 1.0.0
 Architecture: iphoneos-arm

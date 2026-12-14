@@ -17,7 +17,7 @@ static inline NSString *githubpolyfill_resourcePath(NSString *rootfsPath) {
 }
 
 static inline NSString *githubpolyfill_preferencesPath(void) {
-    NSString *path = @"/var/mobile/Library/Preferences/com.honanq.githubpolyfill.plist";
+    NSString *path = @"/var/mobile/Library/Preferences/com.simon.githubpolyfill.plist";
 #ifdef THEOS_PACKAGE_SCHEME_ROOTHIDE
     return jbroot(path);
 #else

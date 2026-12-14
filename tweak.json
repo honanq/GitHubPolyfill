@@ -5,7 +5,7 @@
   "display_name": "GitHub 旧版网页兼容补丁",
   "class_prefix": "GitHubPolyfill",
   "symbol_prefix": "githubpolyfill",
-  "package": "com.honanq.githubpolyfill",
+  "package": "com.simon.githubpolyfill",
   "bundle": "com.apple.mobilesafari",
   "sdk_version": "16.5",
   "minimum_ios": "15.0",
