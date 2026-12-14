@@ -1,21 +1,19 @@
-# GitHub WebKit Polyfill
+# GitHub 旧版网页兼容补丁
 
-A RootHide Theos tweak that restores Web APIs used by GitHub on older iOS WebKit browsers. The JavaScript is injected at `document-start` through `WKUserScript` and exits immediately unless the page is `github.com` or a subdomain.
+这是一个适用于 RootHide 越狱环境的 Theos 插件，用于修复旧版 iOS 浏览器无法正常打开 GitHub 网页的问题。插件在网页开始加载时注入兼容脚本，并且只在 `github.com` 及其子域名生效。
 
-Polyfills included: `AbortSignal.any`, `URL.canParse`, `URL.parse`, `Request.prototype.bytes`, `Promise.try`, `Promise.withResolvers`, `Object.groupBy`, `Map.groupBy`, `requestIdleCallback`, and `cancelIdleCallback`.
+补齐的网页接口包括：`AbortSignal.any`、`URL.canParse`、`URL.parse`、`Request.prototype.bytes`、`Promise.try`、`Promise.withResolvers`、`Object.groupBy`、`Map.groupBy`、`requestIdleCallback` 和 `cancelIdleCallback`。
 
-## Browser targets
+## 浏览器支持范围
 
-The tweak filter includes Safari, Chrome, Firefox, Edge, Brave, DuckDuckGo, Opera, Orion, Arc Search, Vivaldi, Aloha, Onion Browser, Yandex, iCab Mobile, and SnowHaze bundle identifiers. It affects WebKit views created through `WKWebView` in those processes. RootHide requires third-party app tweak injection to be enabled per app in its App List; the filter alone does not turn it on.
+插件目标包含 Safari、Chrome、Firefox、Edge、Brave、DuckDuckGo、Opera、Orion、Arc Search、Vivaldi、Aloha、Onion Browser、Yandex、iCab Mobile 和 SnowHaze。需在 RootHide 的应用列表中为相应第三方浏览器启用插件注入。
 
-iOS tweaks are loaded by process/bundle identifier. This is not a system-wide JavaScript engine patch: an unlisted browser, `SFSafariViewController`, a browser using a non-WebKit engine, or an app that does not create a `WKWebView` will not be covered. Add that app's actual bundle identifier to `GitHubPolyfill.plist` and enable it in RootHide's App List. Safari itself is explicitly included as `com.apple.mobilesafari`.
+插件只作用于指定应用中使用 `WKWebView` 的网页。未列出的浏览器、使用非 WebKit 引擎的浏览器、`SFSafariViewController` 以及不使用 `WKWebView` 的应用不会受到影响。添加浏览器时，请将其 Bundle ID 写入 `GitHubPolyfill.plist`，并在 RootHide 应用列表中启用注入。Safari 的 Bundle ID 为 `com.apple.mobilesafari`。
 
-## Build
+## 构建
 
-GitHub Actions builds a RootHide `.deb` and attaches it to a CI GitHub Release on pushes to `main` or `master`, or when manually dispatched. To build locally, use a RootHide Theos toolchain and run `sh build.sh roothide`.
+GitHub Actions 会使用 RootHide Theos 构建 `.deb` 安装包。最低部署版本为 iOS 15.0。
 
-Minimum deployment target: iOS 15.0. No device installation or runtime test is performed by CI.
+## 来源
 
-## Source note
-
-The included API set follows the supplied `GitHub 旧 WebKit 兼容补丁` userscript (namespace `local.apelin`); this repository reimplements its behavior for WebKit user-script injection.
+网页兼容接口参考用户提供的 GitHub 旧版 WebKit 兼容脚本，并针对 WebKit 网页起始注入方式重新实现。

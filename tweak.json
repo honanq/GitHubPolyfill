@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "GitHubPolyfill",
   "id": "githubpolyfill",
-  "display_name": "GitHub WebKit Polyfill",
+  "display_name": "GitHub 旧版网页兼容补丁",
   "class_prefix": "GitHubPolyfill",
   "symbol_prefix": "githubpolyfill",
   "package": "com.honanq.githubpolyfill",
