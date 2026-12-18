@@ -5,7 +5,7 @@
 Safari、Chrome、Edge、Firefox、Brave、Opera、夸克、UC，以及微信/QQ/支付宝的内嵌浏览器。
 
 - 版本：1.0.0
-- 包名：`com.dsh.webkitpolyfill`
+- 包名：`com.simon.webkitpolyfill`（Maintainer / Author：simon）
 - 支持：iOS 15.0+（arm64 / arm64e），隐根 roothide、无根 rootless 都能编
 - 依赖：ElleKit（roothide bootstrap 自带）
 
@@ -136,7 +136,7 @@ export THEOS=~/theos
 cd DSHWebKitPolyfill
 
 make package FINALPACKAGE=1      # 出 deb
-# 产物：packages/com.dsh.webkitpolyfill_1.0.0_iphoneos-arm64.deb
+# 产物：packages/com.simon.webkitpolyfill_1.0.0_iphoneos-arm64e.deb
 ```
 
 直接装到手机（需要配好 ssh）：
@@ -211,7 +211,7 @@ node scripts/selftest.js
 3. **看日志**。Mac 上：
 
    ```sh
-   log stream --predicate 'subsystem == "com.dsh.webkitpolyfill"' --level debug
+   log stream --predicate 'subsystem == "com.simon.webkitpolyfill"' --level debug
    ```
 
    手机上用 Console.app / NewTerm 的 `log` 同理。会看到：
@@ -342,14 +342,14 @@ ElleKit 的过滤器，`Bundles` 里列的就是注入目标。已经塞了 40 �
 
 ```sh
 # 实时看日志
-log stream --predicate 'subsystem == "com.dsh.webkitpolyfill"' --level debug
+log stream --predicate 'subsystem == "com.simon.webkitpolyfill"' --level debug
 
 # 确认 dylib 在不在
 ls -l /usr/lib/TweakInject/DSHWebKitPolyfill.dylib
 ls -l /Library/MobileSubstrate/DynamicLibraries/DSHWebKitPolyfill.dylib
 
 # 确认过滤器有没有被打进包
-dpkg -L com.dsh.webkitpolyfill
+dpkg -L com.simon.webkitpolyfill
 ```
 
 ---

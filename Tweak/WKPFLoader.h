@@ -19,7 +19,7 @@
 extern "C" {
 #endif
 
-/// 日志句柄（os_log，subsystem = com.dsh.webkitpolyfill）
+/// 日志句柄（os_log，subsystem = com.simon.webkitpolyfill）
 FOUNDATION_EXPORT os_log_t WKPFLogHandle(void);
 
 #if WKPF_LOG

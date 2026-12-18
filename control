@@ -1,4 +1,4 @@
-Package: com.dsh.webkitpolyfill
+Package: com.simon.webkitpolyfill
 Name: WebKit 网页兼容补丁
 Version: 1.0.0
 Architecture: iphoneos-arm
@@ -9,7 +9,7 @@ Description: 在 document-start 阶段给每个 WKWebView 页面注入现代 Web
  修复 Safari 以及其它 WebKit 内核浏览器打不开新式网页（如 GitHub 白屏 / 提示浏览器
  不受支持）的问题。
  原生注入，不受页面 CSP 限制，覆盖主框架与所有 iframe。
-Maintainer: DSH
-Author: DSH
+Maintainer: simon
+Author: simon
 Section: Tweaks
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate

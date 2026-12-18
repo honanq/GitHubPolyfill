@@ -34,7 +34,7 @@ os_log_t WKPFLogHandle(void) {
     static os_log_t handle = NULL;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        handle = os_log_create("com.dsh.webkitpolyfill", "inject");
+        handle = os_log_create("com.simon.webkitpolyfill", "inject");
     });
     return handle;
 }

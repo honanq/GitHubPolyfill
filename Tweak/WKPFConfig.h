@@ -25,8 +25,8 @@
 /* ------------------------------------------------------------------ *
  * 3. 日志
  *    1 = 通过 os_log 输出（Console.app 里 subsystem 过滤
- *        com.dsh.webkitpolyfill，或在 Mac 上：
- *        log stream --predicate 'subsystem == "com.dsh.webkitpolyfill"'）
+ *        com.simon.webkitpolyfill，或在 Mac 上：
+ *        log stream --predicate 'subsystem == "com.simon.webkitpolyfill"'）
  *    0 = 完全静默
  * ------------------------------------------------------------------ */
 #define WKPF_LOG 1
