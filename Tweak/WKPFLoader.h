@@ -4,6 +4,10 @@
 //
 //  对外接口：日志宏 + 拿到注入源码 + 往控制器/WebView 挂补丁。
 //
+//  注意：这里刻意不用 NS_ASSUME_NONNULL —— 头文件和 .m 里的签名保持
+//  完全一致（可空的地方都显式写 _Nullable），避免 -Wnullability 在
+//  Theos 的 -Werror 下变成编译错误。
+//
 
 #ifndef WKPF_LOADER_H
 #define WKPF_LOADER_H
@@ -13,14 +17,12 @@
 #import <Foundation/Foundation.h>
 #import <os/log.h>
 
-NS_ASSUME_NONNULL_BEGIN
-
 /// 日志句柄（os_log，subsystem = com.dsh.webkitpolyfill）
 FOUNDATION_EXPORT os_log_t WKPFLogHandle(void);
 
 #if WKPF_LOG
 /// 用法和 os_log 一样：WKPFLog("挂了 %{public}@", obj);
-/// 注意：格式串会被拼在 "[DSH-WKPF] " 后面，必须带 %{public} 修饰，
+/// 注意：格式串会被拼在 "[DSH-WKPF] " 后面，对象必须带 %{public} 修饰，
 /// 否则 Release 包里对象内容会被隐去。
 #define WKPFLog(fmt, ...) \
     os_log_with_type(WKPFLogHandle(), OS_LOG_TYPE_DEFAULT, "[DSH-WKPF] " fmt, ##__VA_ARGS__)
@@ -29,7 +31,7 @@ FOUNDATION_EXPORT os_log_t WKPFLogHandle(void);
     do { } while (0)
 #endif
 
-/// 注入源码的固定标记。以它开头就认为是“我们已经挂过的脚本”，用来去重。
+/// 注入源码的固定标记。注入源码以它开头，方便在 Web Inspector 里认出来。
 FOUNDATION_EXPORT NSString *const WKPFMarker;
 
 /// 拼好的注入源码（内嵌 polyfill + extra/*.js）。进程内只拼一次，以 WKPFMarker 开头。
@@ -48,7 +50,5 @@ void WKPFReattachToUserContentController(id _Nullable controller);
 
 /// 从一个 WKWebView 反查它的配置和控制器再挂（幂等）。
 void WKPFAttachToWebView(id _Nullable webView);
-
-NS_ASSUME_NONNULL_END
 
 #endif /* WKPF_LOADER_H */
