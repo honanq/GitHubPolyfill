@@ -3,11 +3,6 @@
 //  DSHWebKitPolyfill
 //
 //  对外接口：日志宏 + 拿到注入源码 + 往控制器/WebView 挂补丁。
-//
-//  注意：这里刻意不用 NS_ASSUME_NONNULL —— 头文件和 .m 里的签名保持
-//  完全一致（可空的地方都显式写 _Nullable），避免 -Wnullability 在
-//  Theos 的 -Werror 下变成编译错误。
-//
 
 #ifndef WKPF_LOADER_H
 #define WKPF_LOADER_H
@@ -40,15 +35,17 @@ NSString *WKPFInjectionSource(void);
 /// 预热：在进程启动早期把源码拼好，避免第一次开网页时同步读磁盘。
 void WKPFPreload(void);
 
-/// 往一个 WKUserContentController 挂补丁（幂等；非该类型或已挂过则直接返回）。
-void WKPFAttachToUserContentController(id _Nullable controller);
+/// 往一个 WKUserContentController 挂补丁（幂等；传 nil、类型不对或已挂过都直接返回）。
+/// 注意：本文件不带任何 nullability 标注 —— Theos 的 -Werror 开着
+/// -Wnullability-completeness，只要出现一个标注就要求全文件补齐，索性全不标。
+void WKPFAttachToUserContentController(id controller);
 
 /// 忘掉“已挂过”的标记再挂一次。
 /// 给 -removeAllUserScripts 用：有些内嵌浏览器 SDK 会先清空脚本再塞自己的，
 /// 清空之后我们那一条也没了，必须重新挂。
-void WKPFReattachToUserContentController(id _Nullable controller);
+void WKPFReattachToUserContentController(id controller);
 
 /// 从一个 WKWebView 反查它的配置和控制器再挂（幂等）。
-void WKPFAttachToWebView(id _Nullable webView);
+void WKPFAttachToWebView(id webView);
 
 #endif /* WKPF_LOADER_H */

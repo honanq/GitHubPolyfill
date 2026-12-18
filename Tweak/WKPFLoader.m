@@ -198,7 +198,7 @@ static BOOL WKPFIsAttached(id controller) {
     return objc_getAssociatedObject(controller, WKPFAttachedKey) != nil;
 }
 
-void WKPFReattachToUserContentController(id _Nullable controller) {
+void WKPFReattachToUserContentController(id controller) {
     if (controller == nil) {
         return;
     }
@@ -206,7 +206,7 @@ void WKPFReattachToUserContentController(id _Nullable controller) {
     WKPFAttachToUserContentController(controller);
 }
 
-void WKPFAttachToUserContentController(id _Nullable controller) {
+void WKPFAttachToUserContentController(id controller) {
     if (controller == nil) {
         return;
     }
@@ -261,7 +261,7 @@ void WKPFAttachToUserContentController(id _Nullable controller) {
     }
 }
 
-void WKPFAttachToWebView(id _Nullable webView) {
+void WKPFAttachToWebView(id webView) {
     if (webView == nil) {
         return;
     }
