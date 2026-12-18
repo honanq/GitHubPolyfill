@@ -1,0 +1,10 @@
+# Theos 构建产物
+/.theos/
+/obj/
+/packages/
+*.deb
+*.ddeb
+
+# 临时生成物
+*.tmp.*
+.DS_Store

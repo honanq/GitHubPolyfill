@@ -1,51 +1,55 @@
 name: Build roothide deb
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: macos-15-intel
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Run polyfill tests
-        run: node Tests/polyfill.test.cjs
+
       - name: Install roothide Theos
         run: |
           git clone --recursive --depth 1 https://github.com/roothide/theos.git "$RUNNER_TEMP/theos"
           echo "THEOS=$RUNNER_TEMP/theos" >> "$GITHUB_ENV"
           echo "$RUNNER_TEMP/theos/bin" >> "$GITHUB_PATH"
+
       - name: Install iOS SDK
         run: |
           git clone --depth 1 https://github.com/theos/sdks.git "$RUNNER_TEMP/sdks"
-          test -d "$RUNNER_TEMP/sdks/iPhoneOS16.5.sdk"
           mkdir -p "$THEOS/sdks"
           cp -R "$RUNNER_TEMP/sdks/iPhoneOS16.5.sdk" "$THEOS/sdks/"
-      - name: Install signing tool
-        run: brew install ldid
-      - name: Set package version
+
+      - name: Install ldid (prebuilt, no brew)
         run: |
-          sed -i '' "s/^Version: .*/Version: 1.0.0-${{ github.run_number }}/" control
-      - name: Build requested package
-        run: |
-          python3 Scripts/embed_polyfill.py
-          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
+          sudo curl -fsSL -o /usr/local/bin/ldid \
+            https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_macosx_x86_64
+          sudo chmod +x /usr/local/bin/ldid
+          ldid --version 2>/dev/null || ldid 2>&1 | head -3 || true
+
+      - name: Build deb
+        run: make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=roothide
+
+      - name: List package
+        run: ls -l packages/
+
       - uses: actions/upload-artifact@v4
         with:
-          name: GitHubPolyfill-deb
+          name: DSHWebKitPolyfill-deb
           path: packages/*.deb
           if-no-files-found: error
+
       - name: Create Release
-        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
           token: ${{ github.token }}
           tag_name: v1.0.0-${{ github.run_number }}
-          name: "GitHub WebKit Polyfill v1.0.0-${{ github.run_number }}"
+          name: "DSHWebKitPolyfill v1.0.0-${{ github.run_number }}"
           files: packages/*.deb

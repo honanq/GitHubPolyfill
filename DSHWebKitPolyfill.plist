@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Filter</key>
+	<dict>
+		<key>Bundles</key>
+		<array>
+			<!-- ===== 系统 Safari 与 SFSafariViewController ===== -->
+			<string>com.apple.mobilesafari</string>
+			<string>com.apple.SafariViewService</string>
+			<string>com.apple.SafariViewService.app</string>
+
+			<!-- ===== 主流第三方浏览器 ===== -->
+			<string>com.google.chrome.ios</string>
+			<string>com.google.Chrome.ios</string>
+			<string>com.google.GoogleMobile</string>
+			<string>com.microsoft.msedge</string>
+			<string>org.mozilla.ios.Firefox</string>
+			<string>org.mozilla.ios.FirefoxBeta</string>
+			<string>org.mozilla.ios.FirefoxNightly</string>
+			<string>org.mozilla.ios.Klar</string>
+			<string>org.mozilla.ios.Focus</string>
+			<string>com.brave.ios.browser</string>
+			<string>com.opera.OperaTouch</string>
+			<string>com.opera.OperaMini</string>
+			<string>com.opera.browser.ios</string>
+			<string>com.vivaldi.vivaldi</string>
+			<string>com.vivaldi.browser</string>
+			<string>com.duckduckgo.mobile.ios</string>
+			<string>company.thebrowser.Browser</string>
+			<string>company.thebrowser.ArcMobile</string>
+			<string>com.kagi.Orion</string>
+			<string>com.kagi.kagi</string>
+			<string>ru.yandex.mobile.search</string>
+			<string>ru.yandex.browser</string>
+
+			<!-- ===== 常见中文浏览器 ===== -->
+			<string>com.ucweb.iphone.uc</string>
+			<string>com.ucweb.iphone.ucen</string>
+			<string>com.ucweb.quark</string>
+			<string>com.alibaba.quark</string>
+			<string>com.tencent.mtt</string>
+			<string>com.tencent.QQBrowser</string>
+			<string>com.sogou.SogouBrowser</string>
+			<string>com.baidu.BaiduBrowser</string>
+			<string>com.qihoo.browser</string>
+			<string>com.alook.browser</string>
+
+			<!-- ===== 自带内嵌浏览器的超级 App（同样走 WKWebView）===== -->
+			<string>com.tencent.xin</string>
+			<string>com.tencent.mqq</string>
+			<string>com.alipay.iphoneclient</string>
+			<string>com.sina.weibo</string>
+			<string>com.google.ios.youtube</string>
+			<string>com.google.gmail</string>
+		</array>
+	</dict>
+</dict>
+</plist>

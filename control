@@ -1,9 +1,15 @@
-Package: com.simon.githubpolyfill
-Name: GitHub 旧版网页兼容补丁
+Package: com.dsh.webkitpolyfill
+Name: WebKit 网页兼容补丁
 Version: 1.0.0
 Architecture: iphoneos-arm
-Description: 为旧版 iOS 浏览器补齐 GitHub 网页所需接口。
-Maintainer: Simon
-Author: Simon
+Description: 在 document-start 阶段给每个 WKWebView 页面注入现代 Web API 补丁
+ （AbortSignal.any、URL.canParse、URL.parse、Request/Response.bytes、Promise.try、
+ Promise.withResolvers、Object.groupBy、Map.groupBy、requestIdleCallback、
+ structuredClone、scheduler.postTask 等 55 项），
+ 修复 Safari 以及其它 WebKit 内核浏览器打不开新式网页（如 GitHub 白屏 / 提示浏览器
+ 不受支持）的问题。
+ 原生注入，不受页面 CSP 限制，覆盖主框架与所有 iframe。
+Maintainer: DSH
+Author: DSH
 Section: Tweaks
-Depends: mobilesubstrate
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate
