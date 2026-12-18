@@ -12,6 +12,13 @@
 #import <Foundation/Foundation.h>
 #import <os/log.h>
 
+// Tweak.xm 是按 Objective-C++ 编译的（Logos 生成 .mm），而 WKPFLoader.m 是
+// Objective-C（C 链接）。不包 extern "C" 的话 .mm 里的调用会去找 C++ 改名后的
+// 符号（_WKPFPreload 之类），链接直接失败。
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /// 日志句柄（os_log，subsystem = com.dsh.webkitpolyfill）
 FOUNDATION_EXPORT os_log_t WKPFLogHandle(void);
 
@@ -47,5 +54,9 @@ void WKPFReattachToUserContentController(id controller);
 
 /// 从一个 WKWebView 反查它的配置和控制器再挂（幂等）。
 void WKPFAttachToWebView(id webView);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* WKPF_LOADER_H */
